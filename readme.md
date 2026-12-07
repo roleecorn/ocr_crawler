@@ -21,7 +21,9 @@
 |sex	|The gender of the item|
 
 ## Test版本執行方法
-### 環境設定 `python3.9+`
+### 環境設定：Python 3.11 以上
+
+Pillow 13 不再支援 Python 3.10 或更舊的版本。若原本使用舊版 Python，請用新版 Python 重建虛擬環境，再安裝下方套件。
 1. 克隆這個倉庫，你也可以從安裝包下載 [v0.1.0版本](https://github.com/roleecorn/ocr_crawler/releases/tag/v0.1.0)
 
 ```
@@ -37,6 +39,14 @@ pip install -r requirements.txt
 修改`cite_file`資料夾內的檔案，與`cite_fathers.json`的內容後執行
 ```
 python main.py --shop_name <你的目標商店名稱> --test
+```
+
+## 離線 OCR 測試
+
+安裝套件與 Tesseract（包含英文語言資料 `eng`）後，在專案根目錄執行下列指令。測試會產生本機 PNG 並驗證裁切與辨識，不會開啟瀏覽器或存取網站。Tesseract 可透過既有的 `TessartPath` 環境變數指定，或放在 `PATH` 上。
+
+```bash
+python -m unittest discover -s tests -v
 ```
 
 ## OCR辨識
